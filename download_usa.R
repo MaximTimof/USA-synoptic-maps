@@ -17,19 +17,17 @@ opc <- paste0("https://", "ocean.", "weather.gov/shtml/")
 wpc <- paste0("https://", "www.", "wpc.ncep.noaa.gov/sfc/")
 
 urls <- c(
-  paste0(opc, "P_w_00hrsfc.gif"),     # Запад Тихого океана (Дальний Восток, Камчатка, Япония)
+  paste0(opc, "P_00hrsfc.gif"),     # Запад Тихого океана (Дальний Восток, Камчатка, Япония)
   paste0(opc, "P_full_00hrsfc.gif"),  # Весь Тихий океан (как на твоей картинке)
   paste0(opc, "A_full_00hrsfc.gif"),  # Северная Атлантика
-  paste0(wpc, "namussfcwbg.gif"),     # Северная Америка
-  paste0(wpc, "akussfcwbg.gif")       # Аляска и Берингово море
+  paste0(wpc, "namussfcwbg.gif")     # Северная Америка
 )
 
 names_out <- c(
   "NOAA_West_Pacific.gif",
   "NOAA_Full_Pacific.gif",
   "NOAA_North_Atlantic.gif",
-  "NOAA_North_America.gif",
-  "NOAA_Alaska.gif"
+  "NOAA_North_America.gif"
 )
 
 downloaded <- 0
