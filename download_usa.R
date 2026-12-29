@@ -12,19 +12,22 @@ dir.create(file_path, recursive = TRUE, showWarnings = FALSE)
 log_file <- file.path(file_path, "download_log.txt")
 cat("Start:", format(now_utc, "%Y-%m-%d %H:%M:%S"), "\n", file = log_file, append = TRUE)
 
-# Прямые ссылки на приземные карты NOAA (США)
+# Склеиваем базовые пути, чтобы не повредить при копировании
+opc <- paste0("https://", "ocean.", "weather.gov/shtml/")
+wpc <- paste0("https://", "www.", "wpc.ncep.noaa.gov/sfc/")
+
 urls <- c(
-  paste0("https://www.", "ocean.weather.gov/P_w_sfc_color.png"),          # Западная часть Тихого океана (Дальний Восток, Камчатка, Япония)
-  paste0("https://www.", "ocean.weather.gov/P_sfc_full_ocean_color.png"), # Весь Тихий океан (от Азии до Америки)
-  paste0("https://www.", "ocean.weather.gov/A_sfc_full_ocean_color.png"), # Северная Атлантика
-  paste0("https://www.", "wpc.ncep.noaa.gov/sfc/namussfcwbg.gif"),    # Северная Америка (подробный анализ со станциями)
-  paste0("https://www.", "wpc.ncep.noaa.gov/sfc/akussfcwbg.gif")      # Аляска и Берингово море
+  paste0(opc, "P_w_00hrsfc.gif"),     # Запад Тихого океана (Дальний Восток, Камчатка, Япония)
+  paste0(opc, "P_full_00hrsfc.gif"),  # Весь Тихий океан (как на твоей картинке)
+  paste0(opc, "A_full_00hrsfc.gif"),  # Северная Атлантика
+  paste0(wpc, "namussfcwbg.gif"),     # Северная Америка
+  paste0(wpc, "akussfcwbg.gif")       # Аляска и Берингово море
 )
 
 names_out <- c(
-  "NOAA_West_Pacific.png",
-  "NOAA_Full_Pacific.png",
-  "NOAA_North_Atlantic.png",
+  "NOAA_West_Pacific.gif",
+  "NOAA_Full_Pacific.gif",
+  "NOAA_North_Atlantic.gif",
   "NOAA_North_America.gif",
   "NOAA_Alaska.gif"
 )
@@ -45,9 +48,9 @@ for (i in seq_along(urls)) {
     Sys.sleep(1)
   } else {
     if (file.exists(dest)) unlink(dest)
-    cat("Skipped / Error:", names_out[i], "\n", file = log_file, append = TRUE)
+    status_txt <- if (!is.null(res)) paste("HTTP", status_code(res)) else "Connection error"
+    cat("Error [", names_out[i], "]:", status_txt, "\n", file = log_file, append = TRUE)
   }
 }
 
 cat("Total downloaded:", downloaded, "\n", file = log_file, append = TRUE)
-print(paste("Скачано карт США:", downloaded))
