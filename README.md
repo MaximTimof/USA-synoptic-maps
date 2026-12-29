@@ -1,8 +1,9 @@
-# NOAA Surface Weather Maps Archive
+# Unofficial Surface Weather Charts Archive (Personal Study Project)
 
-Automated archival repository for surface synoptic analysis charts issued by the **National Oceanic and Atmospheric Administration (NOAA)** — specifically the **Ocean Prediction Center (OPC)** and the **Weather Prediction Center (WPC)**.
+A personal, non-commercial hobby project for automatically collecting and archiving publicly available surface synoptic weather charts (North Pacific, North Atlantic, and North America) for meteorological study and historical reference.
 
-The archive is updated automatically four times a day via **GitHub Actions** using an R script (`download_usa.R`).
+> **Note:** This is an independent, unofficial student/enthusiast repository. It is **not** affiliated with, endorsed by, or connected to any government meteorological agency.
+
 
 ---
 
