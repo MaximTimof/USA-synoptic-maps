@@ -17,8 +17,8 @@ urls <- c(
   paste0("https://www.", "ocean.weather.gov/P_w_sfc_color.png"),          # Западная часть Тихого океана (Дальний Восток, Камчатка, Япония)
   paste0("https://www.", "ocean.weather.gov/P_sfc_full_ocean_color.png"), # Весь Тихий океан (от Азии до Америки)
   paste0("https://www.", "ocean.weather.gov/A_sfc_full_ocean_color.png"), # Северная Атлантика
-  paste0("https://www.", "www.wpc.ncep.noaa.gov/sfc/namussfcwbg.gif"),    # Северная Америка (подробный анализ со станциями)
-  paste0("https://www.", "www.wpc.ncep.noaa.gov/sfc/akussfcwbg.gif")      # Аляска и Берингово море
+  paste0("https://www.", "wpc.ncep.noaa.gov/sfc/namussfcwbg.gif"),    # Северная Америка (подробный анализ со станциями)
+  paste0("https://www.", "wpc.ncep.noaa.gov/sfc/akussfcwbg.gif")      # Аляска и Берингово море
 )
 
 names_out <- c(
